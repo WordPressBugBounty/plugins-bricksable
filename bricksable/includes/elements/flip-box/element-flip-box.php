@@ -1721,6 +1721,9 @@ class Bricksable_Element_Flipbox extends \Bricks\Element {
 
 		if ( isset( $settings['front_content'] ) ) {
 			$front_content = $this->render_dynamic_data( $settings['front_content'] );
+			if ( is_string( $front_content ) ) {
+				$front_content = wp_kses_post( $front_content );
+			}
 			$front_content = \Bricks\Helpers::parse_editor_content( $front_content );
 			$front_content_output .= '<div ' . $this->render_attributes( 'front_content' ) . '>' . $front_content . '</div>';
 		}
@@ -1771,7 +1774,7 @@ class Bricksable_Element_Flipbox extends \Bricks\Element {
 				if ( isset( $settings['front_icon_image']['id'] ) ) {
 					$front_box_html .= wp_get_attachment_image( $settings['front_icon_image']['id'], $settings['front_icon_image']['size'], false, $image_atts );
 				} elseif ( ! empty( $settings['front_icon_image']['url'] ) ) {
-					$front_box_html .= '<img src="' . $settings['front_icon_image']['url'] . '">';
+					$front_box_html .= '<img src="' . esc_url( $settings['front_icon_image']['url'] ) . '">';
 				}
 
 				if ( $close_front_tag ) {
@@ -1838,6 +1841,9 @@ class Bricksable_Element_Flipbox extends \Bricks\Element {
 
 		if ( isset( $settings['back_content'] ) ) {
 			$back_content = $this->render_dynamic_data( $settings['back_content'] );
+			if ( is_string( $back_content ) ) {
+				$back_content = wp_kses_post( $back_content );
+			}
 			$back_content = \Bricks\Helpers::parse_editor_content( $back_content );
 			$back_content_output .= '<div ' . $this->render_attributes( 'back_content' ) . '>' . $back_content . '</div>';
 		}
@@ -1897,7 +1903,7 @@ class Bricksable_Element_Flipbox extends \Bricks\Element {
 				if ( isset( $settings['back_icon_image']['id'] ) ) {
 					$back_icon_box_html .= wp_get_attachment_image( $settings['back_icon_image']['id'], $settings['back_icon_image']['size'], false, $image_atts );
 				} elseif ( ! empty( $settings['back_icon_image']['url'] ) ) {
-					$back_icon_box_html .= '<img src="' . $settings['back_icon_image']['url'] . '">';
+					$back_icon_box_html .= '<img src="' . esc_url( $settings['back_icon_image']['url'] ) . '">';
 				}
 
 				if ( isset( $settings['back_link'] ) ) {

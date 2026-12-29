@@ -1296,7 +1296,7 @@ class Bricksable_Image_HotSpots extends \Bricks\Element {
 			// Check: Image with ID doesn't exist.
 		if ( ! isset( $image['external'] ) && ! $image_url ) {
 			/* translators: image id */
-			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), $image_id ) ) );
+			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), esc_html( $image_id ) ) ) );
 		}
 
 		// Image.
@@ -1366,7 +1366,7 @@ class Bricksable_Image_HotSpots extends \Bricks\Element {
 				$this->attributes['img'][ $key ] = $value;
 			}
 
-			$this->set_attribute( 'img', 'src', $image_url );
+			$this->set_attribute( 'img', 'src', esc_url( $image_url ) );
 
 			$output .= "<img {$this->render_attributes( 'img', true )}>";
 		}
@@ -1452,13 +1452,16 @@ class Bricksable_Image_HotSpots extends \Bricks\Element {
 			}
 			if ( isset( $hotspot_item['title'] ) ) {
 				$this->set_attribute( "title-$index", 'class', 'ba-image-hotspot-title' );
-				$hotspot_output .= '<span ' . $this->render_attributes( "title-{$index}" ) . '>' . esc_html( $hotspot_item['title'] ) . '</span>';
+				$hotspot_output .= '<span ' . $this->render_attributes( "title-{$index}" ) . '>' . wp_kses_post( $hotspot_item['title'] ) . '</span>';
 			}
 				$hotspot_output .= '</div>'; // End of icon wrapper.
 			if ( isset( $hotspot_item['content'] ) && ! empty( $hotspot_item['content'] ) ) {
 				$this->set_attribute( "content-$index", 'class', array( 'ba-image-hotspot-content-wrapper' ) );
-				$hotspot_content = $hotspot_item['content'];
+				$hotspot_content = isset( $hotspot_item['content'] ) ? $hotspot_item['content'] : '';
 				$hotspot_content = $this->render_dynamic_data( $hotspot_content );
+				if ( is_string( $hotspot_content ) ) {
+					$hotspot_content = wp_kses_post( $hotspot_content );
+				}
 				$hotspot_content = \Bricks\Helpers::parse_editor_content( $hotspot_content );
 				$hotspot_output .= '<div ' . $this->render_attributes( "content-{$index}" ) . '>';
 				$hotspot_output .= $hotspot_content;

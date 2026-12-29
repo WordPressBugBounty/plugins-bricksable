@@ -618,7 +618,7 @@ class Bricksable_Floating extends \Bricks\Element {
 		if ( count( $items ) ) {
 			foreach ( $items as $index => $item ) {
 				$content_image_classes = isset( $item['use_image'] ) && null !== $item['use_image'] || isset( $item['title'] ) && ! empty( $item['title'] ) ? 'ba-floating-image-title' : '';
-				$no_image_classes      = isset( $item['use_image'] ) && null !== $item['use_image'] ? 'ba-floating-no-image' : '';
+				$no_image_classes      = isset( $item['use_image'] ) && null !== $item['use_image'] ? '' : 'ba-floating-no-image';
 				$item_classes          = array( 'ba-floating-item', 'repeater-item', $content_image_classes, $no_image_classes );
 				$temp_string           = 'calc(500ms - ';
 				$delay_animation       = 'animation-delay: ' . $temp_string . $index . '000ms);';
@@ -656,7 +656,7 @@ class Bricksable_Floating extends \Bricks\Element {
 
 					// Title.
 					if ( ( isset( $item['title'] ) && ! empty( $item['title'] ) ) || isset( $item['use_icon'] ) && null !== $item['use_icon'] ) {
-						$title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h4';
+						$title_tag = isset( $settings['title_tag'] ) ? \Bricks\Helpers::sanitize_html_tag( $settings['title_tag'], 'h4' ) : 'h4';
 						$title     = isset( $item['title'] ) && ! empty( $item['title'] ) ? esc_html( $item['title'] ) : '';
 						$this->set_attribute( "title-$index", $title_tag );
 						$this->set_attribute( "title-$index", 'class', array( 'title' ) );

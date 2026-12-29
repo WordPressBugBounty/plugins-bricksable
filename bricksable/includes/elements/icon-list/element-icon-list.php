@@ -972,7 +972,7 @@ class Bricksable_IconList extends \Bricks\Element {
 				$output .= '<div class="title-wrapper">';
 
 				if ( isset( $list_item['title'] ) && ! empty( $list_item['title'] ) ) {
-					$title_tag = isset( $settings['titleTag'] ) ? esc_attr( $settings['titleTag'] ) : 'span';
+					$title_tag = isset( $settings['titleTag'] ) ? \Bricks\Helpers::sanitize_html_tag( $settings['titleTag'], 'span' ) : 'span';
 
 					$this->set_attribute( "title-$index", $title_tag );
 					$this->set_attribute( "title-$index", 'class', array( 'title' ) );
@@ -1026,9 +1026,9 @@ class Bricksable_IconList extends \Bricks\Element {
 					}
 					if ( isset( $list_item['link'] ) ) {
 						$this->set_link_attributes( "a-$index", $list_item['link'] );
-						$output .= '<a ' . $this->render_attributes( "a-$index" ) . '><' . $this->render_attributes( "title-$index" ) . '>' . esc_html( $list_item['title'] ) . '</' . $title_tag . '></a>';
+						$output .= '<a ' . $this->render_attributes( "a-$index" ) . '><' . $this->render_attributes( "title-$index" ) . '>' . wp_kses_post( $list_item['title'] ) . '</' . $title_tag . '></a>';
 					} else {
-						$output .= '<' . $this->render_attributes( "title-$index" ) . '>' . esc_html( $list_item['title'] ) . '</' . $title_tag . '>';
+						$output .= '<' . $this->render_attributes( "title-$index" ) . '>' . wp_kses_post( $list_item['title'] ) . '</' . $title_tag . '>';
 
 					}
 				}
@@ -1040,7 +1040,7 @@ class Bricksable_IconList extends \Bricks\Element {
 				if ( isset( $list_item['meta'] ) && ! empty( $list_item['meta'] ) ) {
 					$this->set_attribute( "meta-$index", 'class', array( 'meta' ) );
 
-					$output .= '<span ' . $this->render_attributes( "meta-$index" ) . '>' . esc_html( $list_item['meta'] ) . '</span>';
+					$output .= '<span ' . $this->render_attributes( "meta-$index" ) . '>' . wp_kses_post( $list_item['meta'] ) . '</span>';
 				}
 
 				$output .= '</div>';
@@ -1048,7 +1048,7 @@ class Bricksable_IconList extends \Bricks\Element {
 				if ( isset( $list_item['description'] ) && ! empty( $list_item['description'] ) ) {
 					$this->set_attribute( "description-$index", 'class', array( 'description' ) );
 
-					$output .= '<div ' . $this->render_attributes( "description-$index" ) . '>' . esc_html( $list_item['description'] ) . '</div>';
+					$output .= '<div ' . $this->render_attributes( "description-$index" ) . '>' . wp_kses_post( $list_item['description'] ) . '</div>';
 				}
 
 				$output .= '</div>'; // .content-wrapper
@@ -1129,7 +1129,8 @@ class Bricksable_IconList extends \Bricks\Element {
 				$image_atts['class'] = join( ' ', array_filter( $item_image_classes ) );
 
 				$output .= '<span ' . $this->render_attributes( "icon-wrapper-{$index}" ) . '>';
-				$output .= $settings['items'][0]['icon_image']['useDynamicData'];
+				$dynamic_icon_image = $settings['items'][0]['icon_image']['useDynamicData'];
+				$output            .= is_string( $dynamic_icon_image ) ? wp_kses_post( $dynamic_icon_image ) : '';
 				$output .= '</span>';
 			} else {
 				// Use static data from template.
@@ -1155,16 +1156,16 @@ class Bricksable_IconList extends \Bricks\Element {
 		// Title.
 		$title = isset( $list_item['title'] ) ? $list_item['title'] : ( isset( $list_item['post_title'] ) ? $list_item['post_title'] : '' );
 		if ( $title ) {
-			$title_tag = isset( $settings['titleTag'] ) ? esc_attr( $settings['titleTag'] ) : 'span';
+			$title_tag = isset( $settings['titleTag'] ) ? \Bricks\Helpers::sanitize_html_tag( $settings['titleTag'], 'span' ) : 'span';
 			$this->set_attribute( "title-$index", $title_tag );
 			$this->set_attribute( "title-$index", 'class', array( 'title' ) );
 
 			// Handle link.
 			if ( isset( $settings['items'][0]['link'] ) ) {
 				$this->set_link_attributes( "a-$index", $settings['items'][0]['link'] );
-				$output .= '<a ' . $this->render_attributes( "a-$index" ) . '><' . $title_tag . ' ' . $this->render_attributes( "title-$index" ) . '>' . esc_html( $title ) . '</' . $title_tag . '></a>';
+				$output .= '<a ' . $this->render_attributes( "a-$index" ) . '><' . $title_tag . ' ' . $this->render_attributes( "title-$index" ) . '>' . wp_kses_post( $title ) . '</' . $title_tag . '></a>';
 			} else {
-				$output .= '<' . $title_tag . ' ' . $this->render_attributes( "title-$index" ) . '>' . esc_html( $title ) . '</' . $title_tag . '>';
+				$output .= '<' . $title_tag . ' ' . $this->render_attributes( "title-$index" ) . '>' . wp_kses_post( $title ) . '</' . $title_tag . '>';
 			}
 		}
 
@@ -1176,7 +1177,7 @@ class Bricksable_IconList extends \Bricks\Element {
 		$meta = isset( $list_item['meta'] ) ? $list_item['meta'] : ( isset( $list_item['post_date'] ) ? $list_item['post_date'] : '' );
 		if ( $meta ) {
 			$this->set_attribute( "meta-$index", 'class', array( 'meta' ) );
-			$output .= '<span ' . $this->render_attributes( "meta-$index" ) . '>' . esc_html( $meta ) . '</span>';
+			$output .= '<span ' . $this->render_attributes( "meta-$index" ) . '>' . wp_kses_post( $meta ) . '</span>';
 		}
 
 		$output .= '</div>'; // .title-wrapper
@@ -1185,7 +1186,7 @@ class Bricksable_IconList extends \Bricks\Element {
 		$description = isset( $list_item['description'] ) ? $list_item['description'] : ( isset( $list_item['post_excerpt'] ) ? $list_item['post_excerpt'] : '' );
 		if ( $description ) {
 			$this->set_attribute( "description-$index", 'class', array( 'description' ) );
-			$output .= '<div ' . $this->render_attributes( "description-$index" ) . '>' . esc_html( $description ) . '</div>';
+			$output .= '<div ' . $this->render_attributes( "description-$index" ) . '>' . wp_kses_post( $description ) . '</div>';
 		}
 
 		$output .= '</div>'; // .content-wrapper

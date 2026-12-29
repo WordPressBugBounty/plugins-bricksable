@@ -280,7 +280,10 @@ class Bricksable_Multi_Heading extends Element {
 	public function render() {
 		$settings = $this->settings;
 
-		$tag = isset( $settings['tag'] ) ? esc_html( $settings['tag'] ) : 'h3';
+		$tag = isset( $settings['tag'] ) ? sanitize_key( $settings['tag'] ) : 'h3';
+		if ( '' === $tag ) {
+			$tag = 'h3';
+		}
 
 		$heading_classes = array(
 			'bricks-heading',

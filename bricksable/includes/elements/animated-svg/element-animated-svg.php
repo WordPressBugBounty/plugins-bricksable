@@ -250,7 +250,8 @@ class Bricksable_Animated_SVG extends Element {
 
 	public function render() {
 		$settings = $this->settings;
-		$svg_path = ! empty( $this->settings['file']['id'] ) ? get_attached_file( $this->settings['file']['id'] ) : false;
+		$svg_id   = ! empty( $this->settings['file']['id'] ) ? absint( $this->settings['file']['id'] ) : 0;
+		$svg_path = ( $svg_id && 'image/svg+xml' === get_post_mime_type( $svg_id ) ) ? get_attached_file( $svg_id ) : false;
 		$svg      = $svg_path ? Helpers::file_get_contents( $svg_path ) : false;
 
 		if ( ! $svg ) {

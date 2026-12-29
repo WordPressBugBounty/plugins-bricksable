@@ -595,7 +595,7 @@ class Bricksable_Tilt_Image extends \Bricks\Element {
 					array(
 						'icon-class' => 'ti-image',
 						/* translators: 1: Image ID */
-						'title'       => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), $settings['image']['id'] ),
+						'title'       => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), esc_html( $settings['image']['id'] ) ),
 					)
 				);
 			}

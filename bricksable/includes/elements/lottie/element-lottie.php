@@ -227,7 +227,7 @@ class Bricksable_Lottie extends \Bricks\Element {
 		$settings = $this->settings;
 
 		$source_type     = isset( $settings['source_type'] ) ? $settings['source_type'] : false;
-		$url             = isset( $settings['url'] ) ? $this->render_dynamic_data( $settings['url'] ) : 'https://assets5.lottiefiles.com/private_files/lf30_hhvn1H.json';
+		$url             = isset( $settings['url'] ) ? esc_url( $this->render_dynamic_data( $settings['url'] ) ) : 'https://assets5.lottiefiles.com/private_files/lf30_hhvn1H.json';
 		$json_file       = isset( $settings['lottie_json_file'] ) ? esc_url( $settings['lottie_json_file']['url'] ) : '';
 		$number_loop     = isset( $settings['use_number_loop'] ) ? true : false;
 		$trigger         = isset( $settings['trigger'] ) ? $settings['trigger'] : 'viewport';

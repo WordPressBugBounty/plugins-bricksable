@@ -1204,7 +1204,7 @@ class Bricksable_Sticky_Video extends \Bricks\Element {
 				$video_poster_image = $this->get_video_image_by_key( 'videoPoster' );
 
 				if ( ! empty( $video_poster_image['url'] ) ) {
-					$this->set_attribute( 'video', 'poster', $video_poster_image['url'] );
+					$this->set_attribute( 'video', 'poster', esc_url( $video_poster_image['url'] ) );
 				}
 
 				break;
@@ -1355,6 +1355,7 @@ class Bricksable_Sticky_Video extends \Bricks\Element {
 				$this->set_attribute( 'iframe', 'class', 'bricks-video-preview-image' );
 
 				$preview_image_url = $this->get_preview_image_url( $settings );
+				$preview_image_url = $preview_image_url ? esc_url( $preview_image_url ) : '';
 				$background_style  = $preview_image_url ? "background-image: url($preview_image_url);" : false;
 
 				// STEP: Add background image to div.

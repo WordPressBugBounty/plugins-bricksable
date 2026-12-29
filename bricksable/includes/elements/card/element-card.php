@@ -1103,16 +1103,21 @@ class Bricksable_Card extends \Bricks\Element {
 		// Check: Image with ID doesn't exist.
 		if ( ! isset( $image['external'] ) && ! $image_url ) {
 			/* translators: Image ID */
-			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), $image_id ) ) );
+			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), esc_html( $image_id ) ) ) );
 		}
 
 		$has_html_tag = isset( $settings['imageTag'] );
+		$image_tag    = 'figure';
+
+		if ( $has_html_tag && in_array( $settings['imageTag'], array( 'figure', 'picture', 'div' ), true ) ) {
+			$image_tag = $settings['imageTag'];
+		}
 
 		// Add _root attributes to outermost tag.
 		if ( $has_html_tag ) {
 			$this->set_attribute( 'image_wrapper', 'class', 'ba-card-image-wrapper' );
 
-			$output .= "<{$settings['imageTag']} {$this->render_attributes( 'image_wrapper' )}>";
+			$output .= "<{$image_tag} {$this->render_attributes( 'image_wrapper' )}>";
 		}
 
 		$this->set_attribute( 'img', 'class', array( 'css-filter', 'ba-card-image' ) );
@@ -1163,7 +1168,7 @@ class Bricksable_Card extends \Bricks\Element {
 				}
 			}
 
-			$this->set_attribute( 'img', 'src', $image_url );
+			$this->set_attribute( 'img', 'src', esc_url( $image_url ) );
 
 			$output .= "<img {$this->render_attributes( 'img', true )}>";
 		}
@@ -1210,7 +1215,7 @@ class Bricksable_Card extends \Bricks\Element {
 
 				$output .= '</div>';
 			}
-			$output .= "</{$settings['imageTag']}>";
+			$output .= "</{$image_tag}>";
 		}
 		// Content Wrapper.
 		$this->set_attribute( 'content_wrapper', 'class', 'ba-card-body-wrapper' );
@@ -1241,6 +1246,9 @@ class Bricksable_Card extends \Bricks\Element {
 
 			$content = ! empty( $settings['content'] ) ? $settings['content'] : false;
 			$content = $this->render_dynamic_data( $content );
+			if ( is_string( $content ) ) {
+				$content = wp_kses_post( $content );
+			}
 			$content = \Bricks\Helpers::parse_editor_content( $content );
 
 			if ( $content ) {
@@ -1248,7 +1256,7 @@ class Bricksable_Card extends \Bricks\Element {
 			}
 
 			// Button.
-			$button_tag       = ! empty( $settings['button_tag'] ) ? $settings['button_tag'] : 'a';
+			$button_tag       = ! empty( $settings['button_tag'] ) ? \Bricks\Helpers::sanitize_html_tag( $settings['button_tag'], 'a' ) : 'a';
 			$button_fullwidth = isset( $settings['buttonFullwidth'] ) && true === $settings['buttonFullwidth'] ? 'ba-card-button-fullwidth' : '';
 			$this->set_attribute( 'button', 'class', array( 'bricks-button', 'bricks-background-primary', $button_fullwidth ) );
 

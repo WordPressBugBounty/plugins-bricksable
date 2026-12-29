@@ -619,9 +619,9 @@ class Bricksable_Read_More extends \Bricks\Element {
 			'scrollBacktoTop'                => isset( $settings['scrollBacktoTop'] ) ? boolval( $settings['scrollBacktoTop'] ) : false,
 			'scrollBacktoTopTarget'          => isset( $settings['scrollBacktoTopTarget'] ) ? esc_attr( $settings['scrollBacktoTopTarget'] ) : esc_attr( 'element' ),
 			'scrollBacktoTopCssId'           => isset( $settings['scrollBacktoTopCssId'] ) ? esc_attr( $settings['scrollBacktoTopCssId'] ) : '',
-			'readMoreIcon'                   => isset( $settings['readMoreIcon'] ) && ( true === $use_icon && true === $read_more_icon ) ? esc_attr( $settings['readMoreIcon']['icon'] ) : '',
+			'readMoreIcon'                   => isset( $settings['readMoreIcon'] ) && ( true === $use_icon && true === $read_more_icon ) ? implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $settings['readMoreIcon']['icon'] ) ) ) ) : '',
 			'readMoreIconSVG'                => isset( $settings['readMoreIcon'] ) && ( true === $use_icon && false === $read_more_icon ) ? self::render_icon( $settings['readMoreIcon'] ) : '',
-			'lessIcon'                       => isset( $settings['lessIcon'] ) && ( true === $use_icon && true === $less_more_icon ) ? esc_attr( $settings['lessIcon']['icon'] ) : '',
+			'lessIcon'                       => isset( $settings['lessIcon'] ) && ( true === $use_icon && true === $less_more_icon ) ? implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $settings['lessIcon']['icon'] ) ) ) ) : '',
 			'lessIconSVG'                    => isset( $settings['lessIcon'] ) && ( true === $use_icon && false === $less_more_icon ) ? self::render_icon( $settings['lessIcon'], '' ) : '',
 			'mobile_portrait'                => null !== \Bricks\Breakpoints::get_breakpoint_by( 'key', 'mobile_portrait' ) ? \Bricks\Breakpoints::get_breakpoint_by( 'key', 'mobile_portrait' )['width'] : 478,
 			'tablet_portrait'                => null !== \Bricks\Breakpoints::get_breakpoint_by( 'key', 'tablet_portrait' ) ? \Bricks\Breakpoints::get_breakpoint_by( 'key', 'tablet_portrait' )['width'] : 991,
@@ -651,6 +651,9 @@ class Bricksable_Read_More extends \Bricks\Element {
 				$this->set_attribute( 'content', 'class', 'ba-readmore-content' );
 				$content = ! empty( $settings['content'] ) ? $settings['content'] : false;
 				$content = $this->render_dynamic_data( $content );
+				if ( is_string( $content ) ) {
+					$content = wp_kses_post( $content );
+				}
 				$content = \Bricks\Helpers::parse_editor_content( $content );
 
 				if ( $content ) {
@@ -674,7 +677,7 @@ class Bricksable_Read_More extends \Bricks\Element {
 			$output .= '<button type="button" class="ba-read-more-button">';
 			$output .= '<span>' . ( isset( $settings['moreText'] ) ? esc_html( $settings['moreText'] ) : esc_html__( 'Read More', 'bricksable' ) ) . '</span>';
 			if ( ! empty( $settings['useButtonIcon'] ) && ! empty( $settings['readMoreIcon']['icon'] ) ) {
-				$output .= '<span class="ba-read-more-icon"><i class="' . esc_attr( $settings['readMoreIcon']['icon'] ) . '"></i></span>';
+				$output .= '<span class="ba-read-more-icon"><i class="' . esc_attr( implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $settings['readMoreIcon']['icon'] ) ) ) ) ) . '"></i></span>';
 			}
 			$output .= '</button>';
 			$output .= '</div>';

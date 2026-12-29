@@ -554,7 +554,7 @@ class Bricksable_Before_After_Image extends \Bricks\Element {
 		// Check: Image with ID doesn't exist.
 		if ( ! isset( $before_settings['external'] ) && ! $before_image_url ) {
 			/* translators: Before Image ID*/
-			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), $before_image_id ) ) );
+			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), esc_html( $before_image_id ) ) ) );
 		}
 
 		// Check: No image selected: No image ID provided && not a placeholder URL.
@@ -565,7 +565,7 @@ class Bricksable_Before_After_Image extends \Bricks\Element {
 		// Check: Image with ID doesn't exist.
 		if ( ! isset( $after_settings['external'] ) && ! $after_image_url ) {
 			/* translators: After Image ID*/
-			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), $after_image_id ) ) );
+			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), esc_html( $after_image_id ) ) ) );
 		}
 
 		// $before_after_images_existed = ! empty( $settings['after_image']['url'] ) && ! empty( $settings['before_image']['url'] ) ? true : false;

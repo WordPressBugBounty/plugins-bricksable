@@ -542,7 +542,7 @@ class Bricksable_Star_Rating extends \Bricks\Element {
 		$this->set_attribute( '_root', 'aria-label', $aria_label );
 		$this->set_attribute( '_root', 'role', 'img' );
 		$this->set_attribute( '_root', 'data-x-star-rating', $star_rating );
-		$title_tag = isset( $settings['title_tag'] ) ? esc_html( $settings['title_tag'] ) : 'div';
+		$title_tag = isset( $settings['title_tag'] ) ? \Bricks\Helpers::sanitize_html_tag( $settings['title_tag'], 'div' ) : 'div';
 
 		$this->set_attribute( 'rating_number', 'span' );
 		$this->set_attribute( 'rating_number', 'class', 'ba-star-rating__number' );

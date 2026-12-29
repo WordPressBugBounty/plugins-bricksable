@@ -2,13 +2,13 @@
 Contributors: bricksable, kenng87
 Tags: bricks, bricks builder, bricks element
 Requires at least: 5.6
-Tested up to: 7.1.4
-Stable tag: 1.6.85
+Tested up to: 7.2
+Stable tag: 1.6.86
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Elevate your website game with the Bricksable collection of premium elements for Bricks Builder. Designed to speed up your workflow, our customizable and fully responsive elements will take your website to the next level in no time.
+Elevate your website game with Bricksable's premium elements for Bricks Builder. Customizable, fully responsive, and built to speed up your workflow.
 
 == Description ==
 
@@ -111,6 +111,12 @@ This is a common question that we get asked here every now and then which is why
 **Absolutely, yes!** We're committed to keeping Bricksable Free powerful and relevant. We actively listen to user suggestions and feedback – if it's a great idea that benefits the community, we'll build it. **Your voice matters.** Reach out to us with feature requests, and if we think it's a solid addition, it goes on our roadmap. Together, we're making Bricksable legendary and taking Bricks Builder to the next level! 🚀
 
 == Changelog ==
+= 1.6.86 (2026-12-28) =
+* Security: Fixed stored XSS in the Flip Box element where the front and back icon image URLs (External URL source) were output into the img src attribute without esc_url(). Reported by vuxvinh via WPScan.
+* Security: Escaped additional element settings, URLs, HTML tags, and editor content.
+* Fix: Icon List and Image Hotspots keep inline HTML such as bold text and line breaks.
+* Fix: Floating items with an image keep the title overlay positioned on the image.
+
 = 1.6.85 (2026-10-30) =
 * Fix: Prevent a fatal error when Bricksable and Bricksable Pro are both active and Pro is installed in a non-standard plugin folder. Lite now detects any active Pro copy and does not redeclare shared classes.
 

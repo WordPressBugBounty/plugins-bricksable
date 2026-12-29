@@ -774,7 +774,7 @@ class Bricksable_Scrolling_Image extends \Bricks\Element {
 			// Check: Image with ID doesn't exist.
 		if ( ! isset( $image['external'] ) && ! $image_url ) {
 			/* translators: image id */
-			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), $image_id ) ) );
+			return $this->render_element_placeholder( array( 'title' => sprintf( esc_html__( 'Image ID (%s) no longer exist. Please select another image.', 'bricksable' ), esc_html( $image_id ) ) ) );
 		}
 
 		$this->set_attribute( 'img', 'class', array( 'css-filter', 'ba-image-scroller-img' ) );
@@ -937,7 +937,7 @@ class Bricksable_Scrolling_Image extends \Bricks\Element {
 				}
 			}
 
-			$this->set_attribute( 'img', 'src', $image_url );
+			$this->set_attribute( 'img', 'src', esc_url( $image_url ) );
 
 			$output .= "<img {$this->render_attributes( 'img', true )}>";
 		}
